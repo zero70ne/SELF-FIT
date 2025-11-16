@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SELF-FIT | Fitness & Training</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <script src="js/api.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">🏋️ SELF<span>-FIT</span></div>
+                <nav>
+                    <div class="mobile-menu-toggle" id="mobile-toggle">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                    <ul id="nav-menu">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#transformations">Transformations</a></li>
+                        <li><a href="#workouts">Workouts</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#calculator">BMI</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li id="auth-menu"><a href="#" onclick="showAuthModal()">Login</a></li>
+                        <li id="user-menu" style="display:none">
+                            <span id="user-name"></span>
+                            <a href="#" onclick="showDashboard()" style="margin-left: 10px;">Dashboard</a>
+                            <a href="#" onclick="UserManager.logout()" style="margin-left: 10px;">Logout</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>TRANSFORM YOUR LIFE</h1>
+            <p>Start your fitness journey today</p>
+            <a href="#contact" class="btn">Get Started</a>
+        </div>
+    </section>
+
+    <section id="transformations" class="section">
+        <div class="container">
+            <h2>Success Stories</h2>
+            <div class="transformation-grid">
+                    <div class="transformation-card animate-on-scroll">
+                        <div class="transformation-image" style="background-image: url('https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop')"></div>
+                        <div class="transformation-content">
+                            <h3>John's Journey</h3>
+                            <p>Lost 30lbs in 3 months</p>
+                            <div class="stats">
+                                <span class="stat"><i class="fas fa-weight"></i> -30lbs</span>
+                                <span class="stat"><i class="fas fa-calendar"></i> 3 months</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="transformation-card animate-on-scroll">
+                        <div class="transformation-image" style="background-image: url('https://images.pexels.com/photos/3757942/pexels-photo-3757942.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop')"></div>
+                        <div class="transformation-content">
+                            <h3>Sarah's Story</h3>
+                            <p>Gained strength and confidence</p>
+                            <div class="stats">
+                                <span class="stat"><i class="fas fa-dumbbell"></i> +25% strength</span>
+                                <span class="stat"><i class="fas fa-star"></i> 5.0 rating</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="transformation-card animate-on-scroll">
+                        <div class="transformation-image" style="background-image: url('https://images.pexels.com/photos/1431282/pexels-photo-1431282.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop')"></div>
+                        <div class="transformation-content">
+                            <h3>Mike's Progress</h3>
+                            <p>Achieved his goals with consistent training</p>
+                            <div class="stats">
+                                <span class="stat"><i class="fas fa-trophy"></i> Goal achieved</span>
+                                <span class="stat"><i class="fas fa-fire"></i> 6 months</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="workouts" class="section">
+        <div class="container">
+            <h2>Workout Plans</h2>
+            <div class="workout-grid">
+                <div class="workout-routine animate-on-scroll">
+                    <h3><i class="fas fa-dumbbell"></i> Strength Training</h3>
+                    <ul>
+                        <li>Push-ups - 3 sets x 12 reps</li>
+                        <li>Squats - 3 sets x 15 reps</li>
+                        <li>Deadlifts - 3 sets x 10 reps</li>
+                        <li>Pull-ups - 3 sets x 8 reps</li>
+                    </ul>
+                </div>
+                <div class="workout-routine animate-on-scroll">
+                    <h3><i class="fas fa-running"></i> Cardio Blast</h3>
+                    <ul>
+                        <li>Jumping Jacks - 30 seconds</li>
+                        <li>Burpees - 3 sets x 10 reps</li>
+                        <li>Mountain Climbers - 30 seconds</li>
+                        <li>High Knees - 30 seconds</li>
+                    </ul>
+                </div>
+                <div class="workout-routine animate-on-scroll">
+                    <h3><i class="fas fa-heart"></i> Core Focus</h3>
+                    <ul>
+                        <li>Plank - 3 sets x 45 seconds</li>
+                        <li>Crunches - 3 sets x 20 reps</li>
+                        <li>Russian Twists - 3 sets x 15 reps</li>
+                        <li>Leg Raises - 3 sets x 12 reps</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="section">
+        <div class="container">
+            <h2>Why Choose SELF-FIT?</h2>
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <h3>Personal Training</h3>
+                    <p>One-on-one sessions with certified trainers</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Progress Tracking</h3>
+                    <p>Monitor your fitness journey with detailed analytics</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile App</h3>
+                    <p>Access workouts anywhere with our mobile app</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Nutrition Plans</h3>
+                    <p>Custom meal plans tailored to your goals</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="section">
+        <div class="container">
+            <h2>Choose Your Plan</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card animate-on-scroll">
+                    <div class="plan-header">
+                        <h3>Basic</h3>
+                        <div class="price">$29<span>/month</span></div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Access to workout library</li>
+                        <li><i class="fas fa-check"></i> BMI tracking</li>
+                        <li><i class="fas fa-check"></i> Basic nutrition guides</li>
+                        <li><i class="fas fa-check"></i> Mobile app access</li>
+                    </ul>
+                    <button class="btn plan-btn" onclick="selectPlan('basic', 29)">Choose Basic</button>
+                </div>
+                <div class="pricing-card featured animate-on-scroll">
+                    <div class="plan-header">
+                        <div class="popular-badge">Most Popular</div>
+                        <h3>Premium</h3>
+                        <div class="price">$59<span>/month</span></div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Everything in Basic</li>
+                        <li><i class="fas fa-check"></i> Personal training sessions</li>
+                        <li><i class="fas fa-check"></i> Custom meal plans</li>
+                        <li><i class="fas fa-check"></i> Progress analytics</li>
+                        <li><i class="fas fa-check"></i> Priority support</li>
+                    </ul>
+                    <button class="btn plan-btn" onclick="selectPlan('premium', 59)">Choose Premium</button>
+                </div>
+                <div class="pricing-card animate-on-scroll">
+                    <div class="plan-header">
+                        <h3>Elite</h3>
+                        <div class="price">$99<span>/month</span></div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Everything in Premium</li>
+                        <li><i class="fas fa-check"></i> 1-on-1 coaching calls</li>
+                        <li><i class="fas fa-check"></i> Custom workout plans</li>
+                        <li><i class="fas fa-check"></i> Supplement recommendations</li>
+                        <li><i class="fas fa-check"></i> 24/7 support</li>
+                    </ul>
+                    <button class="btn plan-btn" onclick="selectPlan('elite', 99)">Choose Elite</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="calculator" class="section calculator-section">
+        <div class="container">
+            <h2>BMI Calculator</h2>
+            <div class="calculator-card">
+                <div class="calculator-inputs">
+                    <div class="input-group">
+                        <label>Height (cm)</label>
+                        <input type="number" id="height" placeholder="170">
+                    </div>
+                    <div class="input-group">
+                        <label>Weight (kg)</label>
+                        <input type="number" id="weight" placeholder="70">
+                    </div>
+                    <button class="btn" onclick="calculateBMI()">Calculate BMI</button>
+                </div>
+                <div class="calculator-result" id="bmi-result">
+                    <div class="result-display">
+                        <span class="bmi-value">--</span>
+                        <span class="bmi-category">Enter your details</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Get Started Today</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>(555) 123-4567</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@self-fit.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>123 Fitness St, Health City</span>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auth Modal Styles -->
+    <style>
+        .auth-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 400px;
+            position: relative;
+        }
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: #f0f0f0;
+            cursor: pointer;
+        }
+        .tab-btn.active {
+            background: #ff6b6b;
+            color: white;
+        }
+        .auth-form input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .auth-form button {
+            width: 100%;
+            padding: 12px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+            transition: transform 0.3s;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .pricing-card.featured {
+            border: 3px solid #ff6b6b;
+            transform: scale(1.05);
+        }
+        
+        .popular-badge {
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .plan-header h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .price {
+            font-size: 48px;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+        }
+        
+        .price span {
+            font-size: 16px;
+            color: #777;
+        }
+        
+        .plan-features {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .plan-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .plan-features i {
+            color: #2ecc71;
+            margin-right: 10px;
+        }
+        
+        .plan-btn {
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        /* Dashboard Modal */
+        .dashboard-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .dashboard-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .dashboard-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .dashboard-tabs .tab-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .dashboard-tabs .tab-btn.active {
+            border-bottom-color: #ff6b6b;
+            color: #ff6b6b;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin-top: 10px;
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            gap: 15px;
+        }
+        
+        .activity-item i {
+            color: #ff6b6b;
+            width: 20px;
+        }
+        
+        .activity-item small {
+            margin-left: auto;
+            color: #777;
+        }
+        
+        .schedule-day {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .btn-small {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .progress-bar {
+            background: #eee;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        
+        .progress-fill {
+            background: #ff6b6b;
+            height: 100%;
+            transition: width 0.3s;
+        }
+        
+        .chart-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .goal-input {
+            margin-bottom: 20px;
+        }
+        
+        .goal-input label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .goal-input input, .goal-input select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+    </style>
+
+    <script>
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        // Contact form handling
+        document.getElementById('contact-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                message: formData.get('message')
+            };
+            
+            try {
+                await FitnessAPI.submitContact(data);
+                alert('Thank you for your message! We\'ll get back to you soon.');
+                e.target.reset();
+            } catch (error) {
+                alert('Failed to send message. Please try again.');
+            }
+        });
+        
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Interactive card effects
+        document.querySelectorAll('.transformation-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                card.style.transform = `translateY(-20px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) rotateX(0) rotateY(0) scale(1)';
+            });
+        });
+        
+        // BMI Calculator
+        async function calculateBMI() {
+            const height = document.getElementById('height').value;
+            const weight = document.getElementById('weight').value;
+            
+            if (height && weight) {
+                const bmi = (weight / ((height / 100) ** 2)).toFixed(1);
+                let category = '';
+                let color = '';
+                
+                if (bmi < 18.5) {
+                    category = 'Underweight';
+                    color = '#3498db';
+                } else if (bmi < 25) {
+                    category = 'Normal';
+                    color = '#2ecc71';
+                } else if (bmi < 30) {
+                    category = 'Overweight';
+                    color = '#f39c12';
+                } else {
+                    category = 'Obese';
+                    color = '#e74c3c';
+                }
+                
+                document.querySelector('.bmi-value').textContent = bmi;
+                document.querySelector('.bmi-category').textContent = category;
+                document.querySelector('.bmi-value').style.color = color;
+                
+                // Save to backend if user is logged in
+                const user = UserManager.getCurrentUser();
+                if (user) {
+                    try {
+                        await FitnessAPI.saveBMI({
+                            height: parseFloat(height),
+                            weight: parseFloat(weight),
+                            bmi: parseFloat(bmi),
+                            category,
+                            userId: user.id
+                        });
+                    } catch (error) {
+                        console.error('Failed to save BMI:', error);
+                    }
+                }
+            }
+        }
+        
+        // Authentication Modal
+        function showAuthModal() {
+            const modal = document.createElement('div');
+            modal.className = 'auth-modal';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <span class="close" onclick="this.parentElement.parentElement.remove()">&times;</span>
+                    <div class="auth-tabs">
+                        <button class="tab-btn active" onclick="showLogin()">Login</button>
+                        <button class="tab-btn" onclick="showRegister()">Register</button>
+                    </div>
+                    <div id="login-form" class="auth-form">
+                        <h3>Login</h3>
+                        <input type="email" id="login-email" placeholder="Email" required>
+                        <input type="password" id="login-password" placeholder="Password" required>
+                        <button onclick="handleLogin()">Login</button>
+                    </div>
+                    <div id="register-form" class="auth-form" style="display:none">
+                        <h3>Register</h3>
+                        <input type="text" id="register-name" placeholder="Full Name" required>
+                        <input type="email" id="register-email" placeholder="Email" required>
+                        <input type="password" id="register-password" placeholder="Password" required>
+                        <button onclick="handleRegister()">Register</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+        
+        function showLogin() {
+            document.getElementById('login-form').style.display = 'block';
+            document.getElementById('register-form').style.display = 'none';
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+        
+        function showRegister() {
+            document.getElementById('login-form').style.display = 'none';
+            document.getElementById('register-form').style.display = 'block';
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+        
+        async function handleLogin() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            try {
+                const result = await FitnessAPI.login({ email, password });
+                UserManager.setCurrentUser(result.token, result.user);
+                updateAuthUI();
+                document.querySelector('.auth-modal').remove();
+                alert('Login successful!');
+            } catch (error) {
+                alert('Login failed: ' + error.message);
+            }
+        }
+        
+        async function handleRegister() {
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            
+            try {
+                const result = await FitnessAPI.register({ name, email, password });
+                UserManager.setCurrentUser(result.token, result.user);
+                updateAuthUI();
+                document.querySelector('.auth-modal').remove();
+                alert('Registration successful!');
+            } catch (error) {
+                alert('Registration failed: ' + error.message);
+            }
+        }
+        
+        function updateAuthUI() {
+            const user = UserManager.getCurrentUser();
+            if (user) {
+                document.getElementById('auth-menu').style.display = 'none';
+                document.getElementById('user-menu').style.display = 'block';
+                document.getElementById('user-name').textContent = user.name;
+            } else {
+                document.getElementById('auth-menu').style.display = 'block';
+                document.getElementById('user-menu').style.display = 'none';
+            }
+        }
+        
+        // Initialize auth UI on page load
+        updateAuthUI();
+        
+        // Pricing plan selection
+        function selectPlan(planName, price) {
+            const user = UserManager.getCurrentUser();
+            if (!user) {
+                alert('Please login to select a plan');
+                showAuthModal();
+                return;
+            }
+            
+            if (confirm(`Subscribe to ${planName.toUpperCase()} plan for $${price}/month?`)) {
+                // Here you would integrate with payment processor
+                alert(`Thank you! You've selected the ${planName.toUpperCase()} plan. Payment integration coming soon!`);
+            }
+        }
+        
+        // Dashboard functionality
+        function showDashboard() {
+            const user = UserManager.getCurrentUser();
+            if (!user) return;
+            
+            const modal = document.createElement('div');
+            modal.className = 'dashboard-modal';
+            modal.innerHTML = `
+                <div class="dashboard-content">
+                    <span class="close" onclick="this.parentElement.parentElement.remove()">&times;</span>
+                    <h2>Welcome back, ${user.name}!</h2>
+                    <div class="dashboard-tabs">
+                        <button class="tab-btn active" onclick="showDashboardTab('overview')">Overview</button>
+                        <button class="tab-btn" onclick="showDashboardTab('workouts')">Workouts</button>
+                        <button class="tab-btn" onclick="showDashboardTab('progress')">Progress</button>
+                        <button class="tab-btn" onclick="showDashboardTab('goals')">Goals</button>
+                    </div>
+                    <div id="dashboard-overview" class="dashboard-tab">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <h3>Workouts This Week</h3>
+                                <div class="stat-number">5</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Calories Burned</h3>
+                                <div class="stat-number">1,250</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Current Streak</h3>
+                                <div class="stat-number">12 days</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Weight Progress</h3>
+                                <div class="stat-number">-5 lbs</div>
+                            </div>
+                        </div>
+                        <div class="recent-activity">
+                            <h3>Recent Activity</h3>
+                            <div class="activity-item">
+                                <i class="fas fa-dumbbell"></i>
+                                <span>Completed Strength Training - 45 min</span>
+                                <small>2 hours ago</small>
+                            </div>
+                            <div class="activity-item">
+                                <i class="fas fa-running"></i>
+                                <span>Cardio Blast Workout - 30 min</span>
+                                <small>Yesterday</small>
+                            </div>
+                            <div class="activity-item">
+                                <i class="fas fa-calculator"></i>
+                                <span>BMI Calculated: 22.5 (Normal)</span>
+                                <small>3 days ago</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="dashboard-workouts" class="dashboard-tab" style="display:none">
+                        <h3>Your Workout Plan</h3>
+                        <div class="workout-schedule">
+                            <div class="schedule-day">
+                                <h4>Monday - Strength</h4>
+                                <p>Upper body focus, 45 minutes</p>
+                                <button class="btn-small">Start Workout</button>
+                            </div>
+                            <div class="schedule-day">
+                                <h4>Tuesday - Cardio</h4>
+                                <p>HIIT training, 30 minutes</p>
+                                <button class="btn-small">Start Workout</button>
+                            </div>
+                            <div class="schedule-day">
+                                <h4>Wednesday - Core</h4>
+                                <p>Abs and stability, 25 minutes</p>
+                                <button class="btn-small">Start Workout</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="dashboard-progress" class="dashboard-tab" style="display:none">
+                        <h3>Your Progress</h3>
+                        <div class="progress-charts">
+                            <div class="chart-card">
+                                <h4>Weight Tracking</h4>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 70%"></div>
+                                </div>
+                                <p>Goal: Lose 10 lbs | Progress: 7 lbs</p>
+                            </div>
+                            <div class="chart-card">
+                                <h4>Workout Consistency</h4>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 85%"></div>
+                                </div>
+                                <p>This month: 17/20 planned workouts</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="dashboard-goals" class="dashboard-tab" style="display:none">
+                        <h3>Set Your Goals</h3>
+                        <div class="goals-form">
+                            <div class="goal-input">
+                                <label>Target Weight (lbs)</label>
+                                <input type="number" placeholder="150" id="target-weight">
+                            </div>
+                            <div class="goal-input">
+                                <label>Weekly Workout Goal</label>
+                                <select id="workout-goal">
+                                    <option value="3">3 times per week</option>
+                                    <option value="4">4 times per week</option>
+                                    <option value="5">5 times per week</option>
+                                </select>
+                            </div>
+                            <button class="btn" onclick="saveGoals()">Save Goals</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+        
+        function showDashboardTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.dashboard-tab').forEach(tab => {
+                tab.style.display = 'none';
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.dashboard-tabs .tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(`dashboard-${tabName}`).style.display = 'block';
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+        
+        function saveGoals() {
+            const targetWeight = document.getElementById('target-weight').value;
+            const workoutGoal = document.getElementById('workout-goal').value;
+            
+            if (targetWeight && workoutGoal) {
+                alert(`Goals saved! Target: ${targetWeight} lbs, Workouts: ${workoutGoal} times per week`);
+            } else {
+                alert('Please fill in all fields');
+            }
+        }
+    </script>
+</body>
+</html>
